@@ -143,6 +143,14 @@ If you prefer zero setup, point any MCP-compatible client directly at the hosted
 }
 ```
 
+### Gemini CLI
+
+Install the extension from this repository. It points Gemini CLI at the hosted server, so nothing runs locally:
+
+```bash
+gemini extensions install https://github.com/coinpaprika/dexpaprika-mcp
+```
+
 ## Available Tools (20)
 
 This self-host build registers 20 read tools: 19 market-data tools plus `getKeyStatus`. The hosted server at `mcp.dexpaprika.com` registers its own set including `submitFeedback`. Verify either with a live `tools/list`.
