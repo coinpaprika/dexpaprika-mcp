@@ -1,0 +1,11 @@
+{
+  "name": "dexpaprika",
+  "version": "1.0.0",
+  "description": "Live onchain DEX data from DexPaprika: token prices by contract address, pools, OHLCV and indicators across 35 chains. Hosted server, no API key needed.",
+  "mcpServers": {
+    "dexpaprika": {
+      "httpUrl": "https://mcp.dexpaprika.com/streamable-http"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
