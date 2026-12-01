@@ -36,7 +36,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes and migration guides.
 
 ### Installing via Smithery
 
-To install DexPaprika for Claude Desktop automatically via [Smithery](https://smithery.ai/servers/coinpaprika/dexpaprika):
+To install DexPaprika for Claude Desktop automatically via Smithery:
 
 ```bash
 npx -y smithery mcp add coinpaprika/dexpaprika
