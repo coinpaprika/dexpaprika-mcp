@@ -32,6 +32,8 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes and migration guides.
 - **Portfolio Trackers**: Current value tracking, historical performance analysis, yield opportunities
 - **Technical Analysis**: Perform advanced technical analysis using historical OHLCV data, including trend identification, pattern recognition, and indicator calculations
 
+For working code to start from, the [DexPaprika agent kit](https://github.com/coinpaprika/dexpaprika-agent-kit) has three Python agents on the hosted server: a chat agent, a new-pool alert bot for Discord or Telegram, and RSI, MACD and Bollinger Bands paper signals.
+
 ## Installation
 
 ### Installing via Smithery
