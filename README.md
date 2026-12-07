@@ -83,12 +83,11 @@ After restarting Claude Desktop, the DexPaprika tools will be available to Claud
 
 ### Optional: using an API key
 
-**This works without a key and always will.** No signup, no card, nothing to
+**This works without a key.** No signup, no card, nothing to
 configure. Everything above is the supported way to run it.
 
-A free key raises the monthly allowance and opens streaming on any token rather
-than the public showcase set. It does **not** raise the per-minute request
-limit, which is the same on both tiers. Get one at
+A free key raises the credit allowance and the per-minute request limit, and
+opens streaming on any token rather than the public showcase set. Get one at
 [console.dexpaprika.com](https://console.dexpaprika.com); current limits are on
 the [rate limits page](https://docs.dexpaprika.com/knowledge-base/rate-limits).
 
@@ -162,7 +161,7 @@ This self-host build registers 20 read tools: 19 market-data tools plus `getKeyS
 | Tool | Description |
 |------|-------------|
 | `getCapabilities` | Server capabilities, workflow patterns, network synonyms, and best practices. **Start here.** |
-| `getNetworks` | List every supported blockchain network (36) |
+| `getNetworks` | List every supported blockchain network with its exact id |
 | `getStats` | High-level ecosystem stats (total networks, DEXes, pools, tokens) |
 | `search` | Search tokens, pools, and DEXes across ALL networks by name, symbol, or address |
 | `getKeyStatus` | Whether a key is being sent and which plan the API sees. Reads no market data. |
@@ -183,7 +182,7 @@ This self-host build registers 20 read tools: 19 market-data tools plus `getKeyS
 | `getPoolDetails` | Detailed pool info (price, volume, TVL, tokens) | `network`, `pool_address` |
 | `getPoolOHLCV` | Historical OHLCV candle data | `network`, `pool_address`, `start` |
 | `getPoolIndicator` | RSI, EMA, MACD, Bollinger Bands or VWAP for a pool, computed server-side from its candles. Same plan limits on history and interval as `getPoolOHLCV` | `network`, `pool_address`, `indicator` |
-| `getPoolTransactions` | Recent transactions/trades for a pool | `network`, `pool_address` |
+| `getPoolTransactions` | Recent transactions/trades for a pool. Requires a Dev or Pro plan on `api-pro.dexpaprika.com`; keyless and free keys get 403 | `network`, `pool_address` |
 
 ### Token Operations
 
@@ -287,7 +286,7 @@ const prices = await getTokenMultiPrices({
 - "Compare trading volume between Uniswap V3 and SushiSwap on Ethereum."
 - "Get hourly OHLCV for the last day for SOL/USDC on Raydium and plot a price chart."
 - "Find the top 5 pools by liquidity on Fantom network and analyze their fee structures."
-- "Get recent transactions for the ETH/USDT pool on Uniswap and analyze buy vs sell pressure."
+- "Get the hourly RSI for the ETH/USDT pool on Uniswap over the last day."
 - "Show me the top 10 pools on Ethereum by 24h volume."
 - "Search for all pools containing the ARB token and rank them by volume."
 - "Filter Ethereum pools with >$100K 24h volume created in the last week."
@@ -312,7 +311,7 @@ const prices = await getTokenMultiPrices({
 - **Timeout errors**: Large data requests may take longer, consider pagination
 - **Network errors**: Check network connectivity, the service requires internet access
 - **OHLCV limitations**: One request returns up to 1000 candles (`limit`); for a longer span, move `start` forward and ask again. Without a key OHLCV covers the last 24 hours at `1h` and longer (`start: "-24h"`); a free key opens 7 days at `10m` and longer. See [OHLCV limits by plan](https://docs.dexpaprika.com/knowledge-base/rate-limits#ohlcv-limits-by-plan)
-- **Empty OHLCV**: Pool may be too new. Use `getPoolTransactions` instead
+- **Empty OHLCV**: Pool may be too new. `getPoolDetails` still returns its latest price and 24h activity
 
 ## Development
 
