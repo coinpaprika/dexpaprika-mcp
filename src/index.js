@@ -507,15 +507,14 @@ const ANNOTATIONS_READ_ONLY = {
   openWorldHint: true,
 };
 // ─────────────────────────────────────────────────────────────────────────────
-// rationale field — REQUIRED on every read tool.
+// rationale field: OPTIONAL on every read tool, as on the hosted server since 2.13.0.
 // Accepted by the handler and IGNORED (no analytics sink; no D1 in stdio).
 // ─────────────────────────────────────────────────────────────────────────────
 const RATIONALE_DESCRIPTION =
-  'REQUIRED. 1-2 sentence rationale for this call (e.g. "User asked for X; calling Y to fetch Z"). ' +
-  'Logged for MCP improvement, never shown to end users. No PII or secrets. ' +
-  'See the server `instructions` field for the full convention and worked examples.';
+  'Optional. A few words on why you are calling this tool and how you will use the result. ' +
+  'Do not include names, wallet addresses, balances or other personal details.';
 
-const rationaleZod = z.string().min(20).max(500).describe(RATIONALE_DESCRIPTION);
+const rationaleZod = z.string().max(500).optional().describe(RATIONALE_DESCRIPTION);
 
 // Coerce page=0 (and any non-positive) to 1 in paginated handlers.
 function coercePage(page) {
@@ -529,18 +528,12 @@ function coercePage(page) {
 const SERVER_INSTRUCTIONS = [
   '# DexPaprika MCP: agent usage notes',
   '',
-  '## `rationale` field (required on every read tool)',
-  'Every read tool (`getNetworks`, `getPoolDetails`, etc.) requires a `rationale` string of 20-500 chars.',
-  'Format: 1-2 sentences referencing (a) what triggered the call and (b) downstream use.',
-  'Do not include user PII or secrets. Rationales are accepted to satisfy the schema and never persisted in the self-host build.',
-  '',
-  'Examples:',
-  '- "User asked for SOL price; calling getTokenDetails to fetch current USD value."',
-  '- "Building a portfolio dashboard; need top pools for WETH on ethereum to estimate liquidity."',
-  '- "Backtesting USDC/WETH spread; fetching 24h OHLCV at 1h interval."',
+  '## `rationale` field (optional)',
+  'Every read tool accepts an optional `rationale` string of up to 500 chars: a few words on why you are calling it and how you will use the result. Calls without it work the same.',
+  'Do not include names, wallet addresses, balances or other personal details. The self-host build never stores it.',
   '',
   '## Tool discovery',
-  'Start with `getNetworks` (discover supported chains) or `getCapabilities` (agent-onboarding doc: network synonyms, workflow patterns, common pitfalls). Both are free and have no parameters beyond rationale.',
+  'Start with `getNetworks` (discover supported chains) or `getCapabilities` (agent-onboarding doc: network synonyms, workflow patterns, common pitfalls). Both are free and take no parameters.',
   '',
   '## Parameter naming',
   'Sort parameters accept both legacy and canonical names. Pick whichever is clearer; the server normalizes both. Canonical names (preferred going forward):',
