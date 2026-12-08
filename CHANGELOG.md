@@ -2,6 +2,13 @@
 
 All notable changes to the DexPaprika MCP Server will be documented in this file.
 
+## [2.10.0] - 2026-12-08
+
+### Changed
+- **`rationale` is optional on every read tool**, as on the hosted server since 2.13.0. Calls without it work; a value, when sent, is capped at 500 characters and still never stored by this build. The field description and the server instructions now ask for a few words without names, wallet addresses, balances or other personal details.
+- **The README no longer mentions `submitFeedback`.** The hosted server removed it in 2.13.0, so both builds offer the same market-data tools; this one adds `getKeyStatus`.
+- **`server.json` follows the hosted server to 2.13.0.**
+
 ## [2.9.6] - 2026-11-23
 
 ### Changed

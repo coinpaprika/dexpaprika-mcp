@@ -46,6 +46,21 @@ test('tools_count matches the tools actually registered', async () => {
   assert.equal(advertised, registered);
 });
 
+test('rationale is offered on every read tool and required on none (2.10.0)', async () => {
+  const found = await session([
+    { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+    { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'getCapabilities', arguments: {} } },
+  ]);
+  const tools = found.get(2).result.tools.filter((t) => t.name !== 'getKeyStatus');
+  assert.ok(tools.length > 0);
+  for (const t of tools) {
+    assert.ok(t.inputSchema.properties?.rationale, `${t.name} does not offer rationale`);
+    assert.ok(!(t.inputSchema.required ?? []).includes('rationale'), `${t.name} requires rationale`);
+  }
+  const call = found.get(3).result;
+  assert.ok(!call.isError, `a call without rationale failed: ${JSON.stringify(call)}`);
+});
+
 test('getKeyStatus is registered and needs no arguments', async () => {
   const found = await session([{ jsonrpc: '2.0', id: 2, method: 'tools/list' }]);
   const tool = found.get(2).result.tools.find((t) => t.name === 'getKeyStatus');
