@@ -17,7 +17,7 @@ npx dexpaprika-mcp@latest
 
 DexPaprika MCP connects Claude to live DEX data across multiple blockchains. The free tier needs no API key to start. [Installation](#installation) | [Configuration](#claude-desktop-integration) | [API Reference](https://docs.dexpaprika.com/introduction)
 
-> **Prefer zero setup?** Use the hosted MCP server at [mcp.dexpaprika.com](https://mcp.dexpaprika.com): no installation, no key to start, the same market-data tools. See [Hosted server](#hosted-server-no-installation) for transport endpoints.
+> **Prefer zero setup?** Use the hosted MCP server at [mcp.dexpaprika.com](https://mcp.dexpaprika.com): no installation, no key to start, the same market-data tools plus the optional `submitFeedback`. See [Hosted server](#hosted-server-no-installation) for transport endpoints.
 
 ## Latest release
 
@@ -154,7 +154,7 @@ gemini extensions install https://github.com/coinpaprika/dexpaprika-mcp
 
 ## Available Tools (20)
 
-This self-host build registers 20 read tools: 19 market-data tools plus `getKeyStatus`. The hosted server at `mcp.dexpaprika.com` registers the 19 market-data tools without `getKeyStatus`. Verify either with a live `tools/list`.
+This self-host build registers 20 read tools: 19 market-data tools plus `getKeyStatus`. The hosted server at `mcp.dexpaprika.com` registers the 19 market-data tools without `getKeyStatus`, plus the optional `submitFeedback`. Verify either with a live `tools/list`.
 
 ### Discovery
 
