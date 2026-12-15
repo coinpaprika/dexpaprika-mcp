@@ -53,7 +53,7 @@ npm install -g dexpaprika-mcp
 dexpaprika-mcp
 ```
 
-This is a stdio server: it speaks MCP over stdin and stdout and binds no port. On start it writes `DexPaprika MCP server v<version> (tool contract v<contract>) is running...` to stderr and then waits for a client. Run it from an MCP client (Claude Desktop, Cursor, Claude Code) rather than expecting a URL in a browser.
+This is a stdio server: it speaks MCP over stdin and stdout and binds no port. On start it writes `DexPaprika MCP server v<version> (tool contract v<contract>) is running...` to stderr and then waits for a client. Run it from an MCP client (Claude Desktop, Grok Build (formerly Cursor), Claude Code) rather than expecting a URL in a browser.
 
 ## Video Tutorial
 
