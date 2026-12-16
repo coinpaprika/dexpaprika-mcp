@@ -211,7 +211,7 @@ const solanaJupToken = await getTokenDetails({
 // Find pools containing a token (returns `results` with cursor pagination;
 // the token filter only works network-scoped). This first page works without
 // a key; passing the response's next_cursor back as cursor to fetch a later
-// page needs an API key (a free key pages without limit):
+// page needs an API key (a free key reads 5 pages per search):
 const jupiterPools = await getTokenPools({
   network: "solana",
   token_address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
@@ -295,7 +295,7 @@ const prices = await getTokenMultiPrices({
 ## Rate Limits & Performance
 
 - **Free tier**: keyless, no signup, at 15 requests per minute. A free API key raises that to 30 requests per minute, raises the monthly quota, and unlocks streaming: register at https://console.dexpaprika.com. Pro is $99/month at 500 requests per minute, and there is a $30 Dev plan at 120. One request costs one credit; batch endpoints cost one credit per item. Full docs at https://docs.dexpaprika.com. Monthly quotas change, so read them here rather than from this page: https://dexpaprika.com/api/pricing
-- **Paging search results needs a key**: on `getNetworkPools`, `getDexPools`, `getNetworkPoolsFilter`, `getTokenPools`, `filterNetworkTokens` and `getTopTokens`, the first page works keyless, but passing `cursor` to fetch a later page requires an API key. A free key pages without limit.
+- **Paging search results needs a key**: on `getNetworkPools`, `getDexPools`, `getNetworkPoolsFilter`, `getTokenPools`, `filterNetworkTokens` and `getTopTokens`, the first page works keyless, but passing `cursor` to fetch a later page requires an API key. A free key reads 5 pages per search; Dev, Pro and Enterprise read every page. Keep the other arguments the same from page to page, because a cursor only works with the query that issued it.
 - **Data delay**: up to 60 seconds on the free tier, real-time on the paid plans
 - **New pools and tokens in search**: without a Dev plan or higher, `getNetworkPools`, `getDexPools`, `getTokenPools`, `getNetworkPoolsFilter`, `getTopTokens` and `filterNetworkTokens` leave out pools and tokens created in the last hour, so a `created_after` window shorter than an hour, or the pools of a token launched in the last hour, come back empty. `getPoolDetails` and `getTokenDetails` answer at any age. Dev, Pro and Enterprise keys on `api-pro.dexpaprika.com` see them as they're indexed. Details: https://docs.dexpaprika.com/knowledge-base/rate-limits#search-freshness
 - **Response Time**: 100-500ms for most endpoints (network dependent)
