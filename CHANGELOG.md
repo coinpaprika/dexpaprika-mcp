@@ -2,6 +2,12 @@
 
 All notable changes to the DexPaprika MCP Server will be documented in this file.
 
+## [2.10.1] - 2026-12-16
+
+### Changed
+- **Tool descriptions state the search page limit.** Since 16 December 2026 a free key reads the first 5 pages of a pool or token search, and page 6 answers `403` with `plan_required`, `required_tier` `dev`. Dev, Pro and Enterprise read every page; without a key you get the first page.
+- **They also say to keep the other arguments the same between pages.** A cursor now works for one hour and only with the parameters that issued it. Keep the filters, the sort and `limit` the same from page to page, or the API answers `400` `invalid cursor`.
+
 ## [2.10.0] - 2026-12-08
 
 ### Changed
