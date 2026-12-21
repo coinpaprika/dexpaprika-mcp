@@ -1,27 +1,22 @@
-# DexPaprika MCP Server: Real-Time DEX and Crypto Data for AI Agents
+# DexPaprika MCP server: DEX and crypto data for AI agents
 
-A Model Context Protocol (MCP) server that provides on-demand access to DexPaprika's cryptocurrency and DEX data API. Built specifically for AI assistants like Claude to programmatically fetch current token, pool and DEX data with zero configuration.
-
-## TL;DR
+Ask Claude, Grok Build, Codex, Gemini CLI or any other MCP client about token prices, liquidity pools, OHLCV candles and technical indicators on 35 chains. The hosted server needs no install and no API key to start:
 
 ```bash
-# Install globally
-npm install -g dexpaprika-mcp
+claude mcp add --transport http dexpaprika https://mcp.dexpaprika.com/streamable-http
+```
 
-# Start the server
-dexpaprika-mcp
+![Terminal recording: the hosted DexPaprika MCP server is added to Claude Code, then Claude lists the top five Uniswap V3 pools on Ethereum with price, 24h volume and 24h change](https://raw.githubusercontent.com/coinpaprika/dexpaprika-mcp/main/assets/demo.gif)
 
-# Or run directly without installation
+For other clients, copy the config from [Hosted server](#hosted-server-no-installation).
+
+To run it on your own machine over stdio (Node.js):
+
+```bash
 npx dexpaprika-mcp@latest
 ```
 
-DexPaprika MCP connects Claude to live DEX data across multiple blockchains. The free tier needs no API key to start. [Installation](#installation) | [Configuration](#claude-desktop-integration) | [API Reference](https://docs.dexpaprika.com/introduction)
-
-> **Prefer zero setup?** Use the hosted MCP server at [mcp.dexpaprika.com](https://mcp.dexpaprika.com): no installation, no key to start, the same market-data tools plus the optional `submitFeedback`. See [Hosted server](#hosted-server-no-installation) for transport endpoints.
-
-## Latest release
-
-See [CHANGELOG.md](CHANGELOG.md) for release notes and migration guides.
+[Local install](#installation) | [Tools](#available-tools-20) | [API docs](https://docs.dexpaprika.com/introduction) | [Plans and limits](https://dexpaprika.com/api/pricing)
 
 ## What Can You Build?
 
@@ -285,7 +280,7 @@ const prices = await getTokenMultiPrices({
 - "Analyze the JUP token on Solana. Fetch price, volume, and top liquidity pools."
 - "Compare trading volume between Uniswap V3 and SushiSwap on Ethereum."
 - "Get hourly OHLCV for the last day for SOL/USDC on Raydium and plot a price chart."
-- "Find the top 5 pools by liquidity on Fantom network and analyze their fee structures."
+- "Find the top 5 pools by liquidity on Sonic and analyze their fee structures."
 - "Get the hourly RSI for the ETH/USDT pool on Uniswap over the last day."
 - "Show me the top 10 pools on Ethereum by 24h volume."
 - "Search for all pools containing the ARB token and rank them by volume."
