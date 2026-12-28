@@ -1,5 +1,7 @@
 # DexPaprika MCP server: DEX and crypto data for AI agents
 
+English | [日本語](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.ja.md) | [한국어](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.ko.md) | [简体中文](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.zh.md) | [Español](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.es.md) | [Português](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.pt.md) | [Français](https://github.com/coinpaprika/dexpaprika-mcp/blob/main/docs/readme/README.fr.md)
+
 Ask Claude, Grok Build, Codex, Gemini CLI or any other MCP client about token prices, liquidity pools, OHLCV candles and technical indicators on 35 chains. The hosted server needs no install and no API key to start:
 
 ```bash
