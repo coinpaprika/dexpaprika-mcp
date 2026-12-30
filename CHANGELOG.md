@@ -2,6 +2,12 @@
 
 All notable changes to the DexPaprika MCP Server will be documented in this file.
 
+## [Unreleased]
+
+### Security
+- **Dependencies updated to clear every `npm audit` finding**, including a critical one in `cross-spawn`. This moves `zod` from 3 to 4. The 20 tools, their names, parameters and results stay the same.
+- **GitHub Actions are pinned to commit SHAs.**
+
 ## [2.10.1] - 2026-12-16
 
 ### Changed
