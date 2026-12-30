@@ -4,6 +4,9 @@ All notable changes to the DexPaprika MCP Server will be documented in this file
 
 ## [Unreleased]
 
+### Added
+- **Codex setup in the README**: the hosted server, the plugin and your own API key.
+
 ### Security
 - **Dependencies updated to clear every `npm audit` finding**, including a critical one in `cross-spawn`. This moves `zod` from 3 to 4. The 20 tools, their names, parameters and results stay the same.
 - **GitHub Actions are pinned to commit SHAs.**
